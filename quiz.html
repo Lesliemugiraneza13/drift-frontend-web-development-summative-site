@@ -204,6 +204,10 @@
   <!-- Timer pill — fixed, top-right -->
   <div id="timer-pill" class="timer-pill"><span id="timer-text">00:00</span></div>
 
+  <!-- Start over — clears saved progress and returns to pace selection.
+       Reload/return resumes automatically; this is the deliberate opt-out. -->
+  <button type="button" id="restartBtn" class="quiz-restart-link">Start over</button>
+
   <!-- ============================================================
        STEP 3 — QUIZ CONTENT — app.js renders each question here
        ============================================================ -->
@@ -255,7 +259,7 @@
       <div>
         <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
         <nav class="footer-links">
-          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="https://github.com/Lesliemugiraneza13/drift-frontend-web-development-summative-site" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
           <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
         </nav>
       </div>

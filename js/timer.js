@@ -13,6 +13,7 @@
 const timer = {
   total: 0,
   remaining: 0,
+  endTimestamp: 0,
   intervalId: null
 };
 
@@ -23,18 +24,32 @@ const timerHooks = {
 };
 
 /* --------------------------------------------------------------------------
-   2. CORE COUNTDOWN
+   2. CORE COUNTDOWN — driven off a real end-timestamp (not a plain
+   decrementing counter) so a resumed quiz can compute "how much time is
+   actually left" from wall-clock time, including time spent away from the
+   tab entirely.
    -------------------------------------------------------------------------- */
 function startTimer(seconds) {
+  beginCountdown(Date.now() + seconds * 1000, seconds);
+}
+
+// Restarts the countdown against a previously-saved end-timestamp, e.g. after
+// a page reload mid-quiz. If time already ran out while the page was closed,
+// this expires immediately instead of silently resuming a dead timer.
+function resumeTimer(endTimestamp, totalSeconds) {
+  beginCountdown(endTimestamp, totalSeconds);
+}
+
+function beginCountdown(endTimestamp, totalSeconds) {
   const timerEl = document.getElementById('timer-pill');
 
-  timer.total = seconds;
-  timer.remaining = seconds;
-  updateTimerDisplay();
-
+  timer.total = totalSeconds;
+  timer.endTimestamp = endTimestamp;
+  timerEl.classList.remove('timer-warning', 'timer-critical', 'timer-expired');
   clearInterval(timer.intervalId);
-  timer.intervalId = setInterval(() => {
-    timer.remaining--;
+
+  function tick() {
+    timer.remaining = Math.max(0, Math.ceil((timer.endTimestamp - Date.now()) / 1000));
     updateTimerDisplay();
 
     // Warning threshold: last 25% of total time
@@ -54,7 +69,10 @@ function startTimer(seconds) {
       showTimeoutOverlay();
       timerHooks.onExpire();
     }
-  }, 1000);
+  }
+
+  tick();
+  timer.intervalId = setInterval(tick, 1000);
 }
 
 function updateTimerDisplay() {

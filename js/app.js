@@ -105,14 +105,15 @@ const questions = [
   },
   {
     id: 8,
-    type: 'standard',
-    text: 'A tricky problem just landed on your desk and everyone is waiting on an answer. What is your first move?',
-    context: 'There is no wrong choice — go with your instinct.',
+    type: 'audio',
+    text: 'This actually happened. If you were the engineer tasked with redesigning the system so it could never happen again, what would you do first?',
+    context: 'Apollo 13, April 13, 1970. An oxygen tank had just ruptured 200,000 miles from home. Listen to the actual radio call, then pick your approach.',
+    audioSrc: 'assets/media/apollo13-houston-problem.ogg',
     options: [
-      { label: 'Trace it down to the metal', desc: 'Pull out a debugger, check the hardware', scores: { lowLevel: 3, arVr: 0, fullStack: 0, ml: 0 } },
-      { label: 'Rebuild it as a 3D prototype', desc: 'See and feel the problem in space', scores: { lowLevel: 0, arVr: 3, fullStack: 0, ml: 0 } },
-      { label: 'Ship a quick working version', desc: 'Get something live, iterate after', scores: { lowLevel: 0, arVr: 0, fullStack: 3, ml: 0 } },
-      { label: 'Gather data and test a hypothesis', desc: 'Measure before deciding anything', scores: { lowLevel: 0, arVr: 0, fullStack: 0, ml: 3 } }
+      { label: 'Redesign the sensor circuitry', desc: 'Trace the fault down to the wiring and hardware level', scores: { lowLevel: 3, arVr: 0, fullStack: 0, ml: 0 } },
+      { label: 'Simulate the failure in 3D first', desc: 'Test the redesign in a virtual environment before it ever flies', scores: { lowLevel: 0, arVr: 3, fullStack: 0, ml: 0 } },
+      { label: 'Ship a live telemetry dashboard', desc: 'Surface warnings in real time instead of after the fact', scores: { lowLevel: 0, arVr: 0, fullStack: 3, ml: 0 } },
+      { label: 'Model the sensor data', desc: 'Train on the telemetry to catch the pattern before it fails again', scores: { lowLevel: 0, arVr: 0, fullStack: 0, ml: 3 } }
     ]
   },
   {
@@ -191,6 +192,31 @@ const quizState = {
   answers: new Array(questions.length).fill(null) // stores selection per question, enables Back
 };
 
+/* --------------------------------------------------------------------------
+   3b. PROGRESS PERSISTENCE — saved on every question view and every answer,
+   so a reload (or coming back later) resumes exactly where the student left
+   off instead of restarting the whole evaluation.
+   -------------------------------------------------------------------------- */
+const QUIZ_PROGRESS_KEY = 'driftQuizProgress';
+
+function saveProgress() {
+  const progress = {
+    currentIndex: quizState.currentIndex,
+    perQuestionTime: quizState.perQuestionTime,
+    selectedPaceSeconds: quizState.selectedPaceSeconds,
+    answers: quizState.answers,
+    scores,
+    streak,
+    timerEndTimestamp: timer.endTimestamp,
+    timerTotal: timer.total
+  };
+  localStorage.setItem(QUIZ_PROGRESS_KEY, JSON.stringify(progress));
+}
+
+function clearProgress() {
+  localStorage.removeItem(QUIZ_PROGRESS_KEY);
+}
+
 const el = {
   timerScreen: document.getElementById('timer-screen'),
   reminder: document.getElementById('pace-reminder'),
@@ -212,27 +238,41 @@ const el = {
    -------------------------------------------------------------------------- */
 let selectionTimer = null;
 let selectionAutoTimer = null;
+let paceListenersWired = false; // guards against double-wiring if the pace screen is shown again after "start over"
 
 function initPaceSelection() {
-  document.querySelectorAll('.pace-card').forEach(card => {
-    card.addEventListener('click', () => {
-      clearTimeout(selectionTimer);
-      clearTimeout(selectionAutoTimer);
-      el.reminder.classList.remove('is-visible');
+  if (!paceListenersWired) {
+    paceListenersWired = true;
 
-      document.querySelectorAll('.pace-card').forEach(c => c.classList.remove('is-selected'));
-      card.classList.add('is-selected');
-      quizState.selectedPaceSeconds = parseInt(card.dataset.seconds, 10);
-      el.startBtn.disabled = false;
+    document.querySelectorAll('.pace-card').forEach(card => {
+      card.addEventListener('click', () => {
+        clearTimeout(selectionTimer);
+        clearTimeout(selectionAutoTimer);
+        el.reminder.classList.remove('is-visible');
+
+        document.querySelectorAll('.pace-card').forEach(c => c.classList.remove('is-selected'));
+        card.classList.add('is-selected');
+        quizState.selectedPaceSeconds = parseInt(card.dataset.seconds, 10);
+        el.startBtn.disabled = false;
+      });
     });
-  });
 
-  el.startBtn.addEventListener('click', () => {
-    if (quizState.selectedPaceSeconds) beginQuiz(quizState.selectedPaceSeconds);
-  });
+    el.startBtn.addEventListener('click', () => {
+      if (quizState.selectedPaceSeconds) beginQuiz(quizState.selectedPaceSeconds);
+    });
+  }
 
-  // After 15s of no choice: nudge the student. After 10 more (25s total),
-  // auto-select Standard and start, so nobody gets stuck on this screen.
+  armPaceNudgeTimers();
+}
+
+// After 15s of no choice: nudge the student. After 10 more (25s total),
+// auto-select Standard and start, so nobody gets stuck on this screen.
+// Split out from initPaceSelection so "start over" can re-arm the nudge
+// without re-wiring the click listeners a second time.
+function armPaceNudgeTimers() {
+  clearTimeout(selectionTimer);
+  clearTimeout(selectionAutoTimer);
+
   selectionTimer = setTimeout(() => {
     el.reminder.textContent = 'Pick a pace, or we will set one for you';
     el.reminder.classList.add('is-visible');
@@ -250,9 +290,29 @@ function beginQuiz(seconds) {
   el.quizMain.classList.remove('hidden');
 
   quizState.perQuestionTime = seconds / questions.length;
+  quizState.selectedPaceSeconds = seconds;
   timerHooks.onExpire = handleTimeExpired;
   startTimer(seconds);
   renderQuestion(0);
+}
+
+// Restores an in-progress quiz after a reload: same question, same answers
+// so far, same scores/streak, and a timer that keeps counting real wall-clock
+// time rather than freezing wherever it was when the page closed.
+function resumeQuiz(saved) {
+  el.timerScreen.classList.add('hidden');
+  el.quizMain.classList.remove('hidden');
+
+  quizState.perQuestionTime = saved.perQuestionTime;
+  quizState.selectedPaceSeconds = saved.selectedPaceSeconds;
+  quizState.answers = saved.answers;
+  Object.assign(scores, saved.scores);
+  streak.category = saved.streak.category;
+  streak.count = saved.streak.count;
+
+  timerHooks.onExpire = handleTimeExpired;
+  resumeTimer(saved.timerEndTimestamp, saved.timerTotal);
+  renderQuestion(saved.currentIndex);
 }
 
 /* --------------------------------------------------------------------------
@@ -282,6 +342,7 @@ function renderQuestion(index, direction) {
     restoreSelectionState(index);
     updateProgress();
     updateNavState();
+    saveProgress();
 
     el.questionWrap.style.pointerEvents = '';
     el.questionWrap.classList.remove('is-leaving');
@@ -616,10 +677,14 @@ function commitAnswer(answer) {
   quizState.answers[index] = answer;
   el.nextBtn.disabled = false;
 
-  if (alreadyScored) return; // changing a selection doesn't double-score it
+  if (alreadyScored) {
+    saveProgress(); // selection changed even though it doesn't re-score
+    return;
+  }
 
   const answerTimeSeconds = (Date.now() - quizState.questionStartedAt) / 1000;
   recordAnswer(answer.scores, answerTimeSeconds, quizState.perQuestionTime);
+  saveProgress();
 }
 
 el.backBtn.addEventListener('click', () => {
@@ -640,6 +705,7 @@ el.nextBtn.addEventListener('click', () => {
    -------------------------------------------------------------------------- */
 function finishQuiz() {
   stopTimer();
+  clearProgress(); // evaluation is done — a later visit to quiz.html should start fresh, not resume this
   el.progressFill.style.width = '100%';
 
   const result = {
@@ -682,13 +748,83 @@ function handleTimeExpired() {
 function initEvaluationFlow() {
   const existingAccount = localStorage.getItem('driftAccount');
 
-  if (existingAccount) {
-    document.getElementById('account-gate').classList.add('hidden');
-    document.getElementById('timer-screen').classList.remove('hidden');
-    initPaceSelection();
-  } else {
+  if (!existingAccount) {
     wireAccountForm();
+    return;
   }
+
+  document.getElementById('account-gate').classList.add('hidden');
+
+  const savedRaw = localStorage.getItem(QUIZ_PROGRESS_KEY);
+  if (savedRaw) {
+    try {
+      resumeQuiz(JSON.parse(savedRaw));
+      wireRestartButton();
+      return;
+    } catch (e) {
+      clearProgress(); // corrupted save — fall through to a normal fresh start
+    }
+  }
+
+  document.getElementById('timer-screen').classList.remove('hidden');
+  initPaceSelection();
+  wireRestartButton();
+}
+
+/* --------------------------------------------------------------------------
+   8b. START OVER — a visible, deliberate way to abandon saved progress and
+   pick a fresh pace, without touching the logged-in account itself. Requires
+   a second click within 3s to confirm, since native confirm() popups aren't
+   allowed anywhere in this app.
+   -------------------------------------------------------------------------- */
+function wireRestartButton() {
+  const restartBtn = document.getElementById('restartBtn');
+  let armed = false;
+  let armTimeout = null;
+
+  restartBtn.addEventListener('click', () => {
+    if (!armed) {
+      armed = true;
+      restartBtn.textContent = 'Click again to restart';
+      restartBtn.classList.add('is-armed');
+      armTimeout = setTimeout(() => {
+        armed = false;
+        restartBtn.textContent = 'Start over';
+        restartBtn.classList.remove('is-armed');
+      }, 3000);
+      return;
+    }
+
+    clearTimeout(armTimeout);
+    restartBtn.textContent = 'Start over';
+    restartBtn.classList.remove('is-armed');
+    restartQuizState();
+  });
+}
+
+function restartQuizState() {
+  stopTimer();
+  clearProgress();
+
+  Object.assign(scores, { lowLevel: 0, arVr: 0, fullStack: 0, ml: 0 });
+  streak.category = null;
+  streak.count = 0;
+
+  quizState.currentIndex = 0;
+  quizState.answers = new Array(questions.length).fill(null);
+  quizState.selectedPaceSeconds = null;
+
+  el.quizMain.classList.add('hidden');
+  el.progressFill.style.width = '0%';
+  document.getElementById('timer-pill').classList.remove('timer-warning', 'timer-critical', 'timer-expired');
+  document.getElementById('timeout-overlay').classList.add('hidden');
+
+  document.querySelectorAll('.pace-card').forEach(c => c.classList.remove('is-selected', 'is-flashing'));
+  el.startBtn.disabled = true;
+  el.reminder.classList.remove('is-visible');
+
+  el.timerScreen.classList.remove('hidden');
+  initPaceSelection();
 }
 
 function wireAccountForm() {
@@ -719,6 +855,7 @@ function wireAccountForm() {
     document.getElementById('account-gate').classList.add('hidden');
     document.getElementById('timer-screen').classList.remove('hidden');
     initPaceSelection();
+    wireRestartButton();
   });
 }
 

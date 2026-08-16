@@ -2183,6 +2183,34 @@ html.dark .drift-el {
   color: #ffffff;
 }
 
+/* Sits just below the timer pill — a deliberate, low-emphasis opt-out from
+   the resume-on-reload behavior, not a primary action. */
+.quiz-restart-link {
+  position: fixed;
+  top: calc(var(--nav-height) + var(--space-md) + 38px);
+  right: var(--space-lg);
+  z-index: 90;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.quiz-restart-link:hover {
+  color: var(--color-text);
+}
+
+.quiz-restart-link.is-armed {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .timer-pill.timer-critical {
     animation: timer-pulse 1s ease-in-out infinite;
