@@ -3573,7 +3573,8 @@ html.dark .drift-el {
 .author-links {
   margin-top: var(--space-md);
   display: flex;
-  gap: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
 }
 
 .author-links a {

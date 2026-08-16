@@ -111,6 +111,7 @@
 
       contactViewRepo: 'View repository',
       contactLiveSite: 'Live site',
+      contactVideoWalkthrough: 'Video walkthrough',
       contactSendFeedback: 'Send feedback',
       contactIntro: 'Found a bug, have a suggestion, or just want to say something.',
       fieldName: 'Name',
@@ -296,6 +297,7 @@
 
       contactViewRepo: 'Voir le dépôt',
       contactLiveSite: 'Voir le site',
+      contactVideoWalkthrough: 'Vidéo de démonstration',
       contactSendFeedback: 'Envoyer un commentaire',
       contactIntro: 'Un bug à signaler, une suggestion, ou juste envie de dire bonjour ?',
       fieldName: 'Nom',
