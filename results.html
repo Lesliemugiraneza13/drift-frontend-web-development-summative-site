@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Your Results</title>
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       RESULTS HEADER — populated by chart.js, fades into the page
+       ============================================================ -->
+  <header class="results-header" id="results-header">
+    <img id="results-header-bg" class="results-header-bg" src="" alt="" aria-hidden="true">
+    <div id="results-header-pattern" class="results-header-pattern" aria-hidden="true"></div>
+    <div class="results-header-content">
+      <p class="results-eyebrow">Your path</p>
+      <h1 id="results-title" class="results-title">&nbsp;</h1>
+      <span id="results-title-dot" class="results-title-dot"></span>
+    </div>
+  </header>
+
+  <main class="results-content">
+
+    <section id="results-description" class="results-description content">
+      <!-- Description paragraph injected by chart.js -->
+    </section>
+
+    <div class="divider-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section class="profile-section content">
+      <h2 data-i18n="resultsYourProfile">Your profile</h2>
+      <div class="canvas-wrap" id="radar-wrap">
+        <canvas id="confetti" aria-hidden="true"></canvas>
+        <canvas id="radar" width="320" height="320"></canvas>
+        <!-- Axis label spans injected by chart.js -->
+      </div>
+      <div id="score-breakdown" class="score-breakdown">
+        <!-- Score items injected by chart.js -->
+      </div>
+      <p class="canvas-caption">Based on your 10 responses</p>
+    </section>
+
+    <div class="divider-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section class="careers-section content">
+      <h2 data-i18n="resultsWhyFits">Why this fits, and where it can take you</h2>
+      <p id="careers-rationale" class="careers-rationale">
+        <!-- Rationale sentence injected by chart.js, based on the actual score spread -->
+      </p>
+      <div id="careers-chips" class="careers-chips">
+        <!-- Career chips injected by chart.js -->
+      </div>
+    </section>
+
+    <section class="resources-section content">
+      <h2 data-i18n="resultsGearUp">Gear up</h2>
+
+      <div class="resource-block">
+        <p class="resource-label">Languages you'll use</p>
+        <div id="languages-chips" class="chip-row"></div>
+      </div>
+
+      <div class="resource-block">
+        <p class="resource-label">Tools worth learning</p>
+        <div id="tools-chips" class="chip-row"></div>
+      </div>
+
+      <div class="resource-block">
+        <p class="resource-label">A laptop, realistically</p>
+        <p id="laptop-advice" class="laptop-advice"></p>
+      </div>
+
+      <div class="resource-block">
+        <p class="resource-label">YouTube channels worth a subscribe</p>
+        <ul id="youtube-list" class="youtube-list"></ul>
+      </div>
+    </section>
+
+    <div class="drift-elements" aria-hidden="true">
+      <span class="drift-el drift-el--node" style="top: 15px; left: 20%; transform: rotate(8deg);"></span>
+      <span class="drift-el drift-el--binary" style="top: 25px; right: 15%; transform: rotate(-5deg);"></span>
+      <span class="drift-el drift-el--chip" style="top: 10px; left: 60%; transform: rotate(11deg) scale(0.85);"></span>
+    </div>
+
+    <section class="next-steps content">
+      <h2 data-i18n="resultsNextSteps">What to explore next</h2>
+      <p>Starting points for your specialisation.</p>
+      <div id="next-steps-grid" class="next-steps-grid">
+        <!-- Step cards injected by chart.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <div class="drift-elements" aria-hidden="true">
+    <span class="drift-el drift-el--path" style="top: 12px; left: 30%; transform: rotate(-6deg);"></span>
+    <span class="drift-el drift-el--layers" style="top: 28px; right: 20%; transform: rotate(9deg) scale(0.9);"></span>
+    <span class="drift-el drift-el--cursor" style="top: 8px; right: 45%; transform: rotate(18deg);"></span>
+  </div>
+
+  <!-- ============================================================
+       RETAKE BAND
+       ============================================================ -->
+  <section class="retake-band">
+    <span class="drift-el drift-el--gutter drift-el--eye" aria-hidden="true" style="top: 30%; left: 5%; transform: rotate(-8deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--chain" aria-hidden="true" style="top: 25%; right: 6%; transform: rotate(6deg) scale(0.9);"></span>
+    <div class="container">
+      <h2 data-i18n="resultsNotExpected">Not what you expected?</h2>
+      <p>Your instincts might shift with different answers. Try again.</p>
+      <a href="quiz.html" class="btn-outline btn-outline-accent">Retake the evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/chart.js"></script>
+</body>
+</html>

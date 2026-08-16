@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Full-Stack Web Dev</title>
+  <meta name="description" content="Own the whole picture, from browser to server: frontend, backend, databases, and deployment.">
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SPEC PAGE HEADER — 240px, same fade technique as results.html
+       ============================================================ -->
+  <header class="spec-page-header">
+    <img class="spec-page-header-bg" src="assets/images/spec-fullstack.jpg" alt="" aria-hidden="true">
+    <div class="spec-page-header-pattern" style="background-image: var(--pattern-fullstack);" aria-hidden="true"></div>
+    <div class="spec-page-header-content fade-in">
+      <span class="spec-page-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="40" height="4" rx="2" fill="currentColor" opacity="0.9"/>
+          <rect x="10" y="10" width="32" height="4" rx="2" fill="currentColor" opacity="0.6"/>
+          <rect x="18" y="18" width="24" height="4" rx="2" fill="currentColor" opacity="0.35"/>
+        </svg>
+      </span>
+      <h1 data-i18n="specFullstackEyebrow">Full-Stack Web Dev</h1>
+      <p class="spec-page-tagline" data-i18n="fullstackTagline">Own the whole picture, from browser to server</p>
+    </div>
+  </header>
+
+  <main class="spec-page-content" style="--dot-color: var(--color-fullstack);">
+
+    <section class="spec-page-section spec-page-overview">
+      <h2 data-i18n="specOverview">What this path is about</h2>
+      <p data-i18n="fullstackP1">Full-stack web development means you build everything. The interface the user sees, the server that handles their requests, the database that stores their data, and the infrastructure that keeps it all running.</p>
+      <p data-i18n="fullstackP2">This is the broadest path. You will move between HTML, CSS, and JavaScript on the frontend, then switch to backend languages and frameworks, write database queries, set up APIs, and deploy your work to a live URL that anyone in the world can visit.</p>
+      <p data-i18n="fullstackP3">If you want to build things people actually use, ship them fast, and have a portfolio of live projects you can point to, this is the path that gets you there.</p>
+    </section>
+
+    <img class="spec-section-image" src="assets/images/fullstack-projects.jpg" alt="">
+
+    <div class="drift-elements" aria-hidden="true">
+      <span class="drift-el drift-el--bracket" style="top: 12px; left: 14%; transform: rotate(-6deg);"></span>
+      <span class="drift-el drift-el--layers" style="top: 30px; right: 10%; transform: rotate(8deg) scale(0.95);"></span>
+      <span class="drift-el drift-el--graph" style="top: 10px; left: 55%; transform: rotate(-4deg);"></span>
+    </div>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specTools">Languages and tools you will use</h2>
+      <div class="spec-tools-grid">
+        <div class="spec-tool-item"><div class="spec-tool-name">HTML/CSS</div><div class="spec-tool-category">Frontend core</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">JavaScript</div><div class="spec-tool-category">Core language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">TypeScript</div><div class="spec-tool-category">Typed JavaScript</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">React or Vue</div><div class="spec-tool-category">Frontend framework</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Node.js</div><div class="spec-tool-category">Backend runtime</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Python (Flask/Django)</div><div class="spec-tool-category">Backend framework</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">PostgreSQL</div><div class="spec-tool-category">Database</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">MongoDB</div><div class="spec-tool-category">Database</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Git/GitHub</div><div class="spec-tool-category">Version control</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Docker (intro)</div><div class="spec-tool-category">Deployment</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Figma</div><div class="spec-tool-category">Design</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">REST APIs</div><div class="spec-tool-category">Architecture</div></div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specBuild">What you will build</h2>
+      <div class="spec-projects-list">
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="fullstackProj1Name">Personal portfolio</div>
+          <p class="spec-project-desc" data-i18n="fullstackProj1Desc">Build and deploy a responsive portfolio site with project showcases, a contact form, and clean design on a custom domain.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="fullstackProj2Name">Full-stack CRUD app</div>
+          <p class="spec-project-desc" data-i18n="fullstackProj2Desc">Create an application with user authentication, database storage, API endpoints, and a polished frontend. A task manager, a budgeting tool, or a recipe organiser.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="fullstackProj3Name">API integration project</div>
+          <p class="spec-project-desc" data-i18n="fullstackProj3Desc">Build a frontend that consumes a public API (weather, sports, maps), processes the data, and presents it in a useful interface.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specCareers">Where this leads</h2>
+      <div class="chip-row">
+        <span class="career-chip" data-i18n="fullstackCareer1">Frontend Developer</span>
+        <span class="career-chip" data-i18n="fullstackCareer2">Backend Developer</span>
+        <span class="career-chip" data-i18n="fullstackCareer3">Full-Stack Engineer</span>
+        <span class="career-chip" data-i18n="fullstackCareer4">Web Designer</span>
+        <span class="career-chip" data-i18n="fullstackCareer5">DevOps Engineer</span>
+        <span class="career-chip" data-i18n="fullstackCareer6">Product Engineer</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CTA — back to the evaluation
+       ============================================================ -->
+  <section class="cta-band">
+    <span class="drift-el drift-el--gutter drift-el--bracket" aria-hidden="true" style="top: 30%; left: 5%; transform: rotate(-5deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--layers" aria-hidden="true" style="bottom: 20%; right: 6%; transform: rotate(10deg) scale(0.9);"></span>
+    <div class="container fade-in">
+      <h2 data-i18n="specCtaHeading">Think this is your path?</h2>
+      <p data-i18n="specCtaCopy">Take the evaluation and find out.</p>
+      <a href="quiz.html" class="btn-solid" data-i18n="specCtaButton">Start the evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

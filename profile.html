@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Your Profile</title>
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <main class="profile-page">
+
+    <!-- ============================================================
+         LOGGED IN — populated from localStorage.driftAccount by the
+         inline script below
+         ============================================================ -->
+    <div class="profile-card fade-in hidden" id="profile-loggedin">
+      <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+      <h1 class="profile-name" id="profile-name">&nbsp;</h1>
+      <p class="profile-email" id="profile-email"></p>
+
+      <div class="profile-details" id="profile-details">
+        <div class="profile-detail" id="profile-sid-row">
+          <span class="profile-detail-label" data-i18n="profileStudentId">Student ID</span>
+          <span class="profile-detail-value" id="profile-sid"></span>
+        </div>
+      </div>
+
+      <div class="profile-result" id="profile-result"></div>
+
+      <div class="profile-actions">
+        <button type="button" id="profile-logout" class="btn-outline" data-i18n="profileLogout">Log out</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         LOGGED OUT
+         ============================================================ -->
+    <div class="profile-card fade-in hidden" id="profile-loggedout">
+      <h1 class="profile-name" data-i18n="profileLoggedOutTitle">You're not logged in</h1>
+      <p class="profile-email" data-i18n="profileLoggedOutCopy">Log in to see your saved profile and results.</p>
+      <div class="profile-actions">
+        <button type="button" class="btn-solid" data-login-trigger data-i18n="loginBtn">Log in</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

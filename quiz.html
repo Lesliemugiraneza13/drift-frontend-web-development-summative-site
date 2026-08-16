@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Evaluation</title>
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link is-active" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       STEP 1 — ACCOUNT GATE — first thing a new visitor sees.
+       Skipped straight to pace selection if an account already
+       exists in this browser.
+       ============================================================ -->
+  <section id="account-gate" class="step-screen">
+    <span class="drift-el drift-el--gutter drift-el--terminal" aria-hidden="true" style="top: 25%; left: 6%; transform: rotate(7deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--node" aria-hidden="true" style="top: 60%; right: 7%; transform: rotate(-10deg) scale(1.05);"></span>
+    <span class="drift-el drift-el--gutter drift-el--binary" aria-hidden="true" style="bottom: 15%; left: 8%; transform: rotate(4deg);"></span>
+    <div class="step-card step-card-wide">
+      <span class="step-icon step-icon-user" aria-hidden="true"></span>
+      <h2 data-i18n="quizCreateAccount">Create your account</h2>
+      <p data-i18n="quizCreateAccountIntro">A few details so we can personalise your results and save them for when you come back.</p>
+
+      <form id="account-form" novalidate>
+
+        <div class="field">
+          <label for="accName" data-i18n="fieldFullName">Full Name</label>
+          <input type="text" id="accName" name="accName" placeholder="e.g. Leslie Mugiraneza" autocomplete="name">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accStudentId" data-i18n="fieldStudentId">Student ID</label>
+          <input type="text" id="accStudentId" name="accStudentId" placeholder="e.g. BSE-2025" autocomplete="off">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accInstitutionalEmail" data-i18n="fieldInstitutionalEmail">Institutional Email</label>
+          <input type="text" id="accInstitutionalEmail" name="accInstitutionalEmail" placeholder="first.last@yourschool.com" autocomplete="email">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accPersonalEmail" data-i18n="fieldPersonalEmail">Personal Email</label>
+          <input type="text" id="accPersonalEmail" name="accPersonalEmail" placeholder="you@example.com" autocomplete="email">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accPhone" data-i18n="fieldPhone">Phone Number</label>
+          <input type="text" id="accPhone" name="accPhone" placeholder="+230 5123 4567" autocomplete="tel">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accProgrammeYear" data-i18n="fieldProgrammeYear">Programme Year</label>
+          <select id="accProgrammeYear" name="accProgrammeYear">
+            <option value="" disabled selected data-i18n="selectYear">Select your year</option>
+            <option value="1" data-i18n="year1">Year 1</option>
+            <option value="2" data-i18n="year2">Year 2</option>
+            <option value="3" data-i18n="year3">Year 3</option>
+            <option value="4" data-i18n="year4">Year 4</option>
+          </select>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="accPassword" data-i18n="fieldPassword">Password</label>
+          <input type="password" id="accPassword" name="accPassword" placeholder="At least 8 characters" autocomplete="new-password">
+          <span class="error-message"></span>
+        </div>
+
+        <button type="submit" id="accountSubmitBtn" class="btn-primary" disabled data-i18n="btnCreateAccountContinue">Create Account &amp; Continue</button>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STEP 2 — TIMER (PACE) SELECTION — a full page, not a modal
+       ============================================================ -->
+  <section id="timer-screen" class="step-screen hidden">
+    <span class="drift-el drift-el--gutter drift-el--path" aria-hidden="true" style="top: 30%; left: 6%; transform: rotate(-5deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--layers" aria-hidden="true" style="bottom: 20%; right: 7%; transform: rotate(8deg) scale(0.9);"></span>
+    <div class="step-card">
+      <span class="step-icon" aria-hidden="true"></span>
+      <h2 data-i18n="quizChoosePace">Choose your pace</h2>
+      <p data-i18n="quizChoosePaceIntro">How much time do you want for ten questions?</p>
+
+      <div class="pace-grid">
+        <button type="button" class="pace-card" data-pace="relaxed" data-seconds="300">
+          <span class="pace-time">05:00</span>
+          <span class="pace-label" data-i18n="paceRelaxed">Relaxed</span>
+          <span class="pace-note" data-i18n="paceRelaxedNote">No pressure</span>
+        </button>
+        <button type="button" class="pace-card" data-pace="standard" data-seconds="180">
+          <span class="pace-time">03:00</span>
+          <span class="pace-label" data-i18n="paceStandard">Standard</span>
+          <span class="pace-note is-recommended" data-i18n="paceRecommended">Recommended</span>
+        </button>
+        <button type="button" class="pace-card" data-pace="challenge" data-seconds="78">
+          <span class="pace-time">01:30</span>
+          <span class="pace-label" data-i18n="paceChallenge">Challenge</span>
+          <span class="pace-note" data-i18n="paceChallengeNote">Stay sharp</span>
+        </button>
+      </div>
+
+      <p id="pace-reminder" class="pace-reminder"></p>
+
+      <button type="button" id="startBtn" class="btn-start" disabled data-i18n="btnStart">Start</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TIMEOUT OVERLAY — the one modal left; interrupts an active state
+       ============================================================ -->
+  <div id="timeout-overlay" class="timeout-overlay hidden">
+    <div class="timeout-card">
+      <p class="timeout-time">00:00</p>
+      <h2 data-i18n="quizTimeUp">Time is up</h2>
+      <p data-i18n="quizTimeUpCopy">We have saved your answers so far.</p>
+      <button type="button" id="timeoutResultsBtn" class="btn-solid" data-i18n="btnSeeResults">See my results</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LOADING TRANSITION — shown briefly before redirecting to results
+       ============================================================ -->
+  <div id="loading-screen" class="loading-screen hidden">
+    <div>
+      <p data-i18n="loadingCalculating">Calculating your profile...</p>
+      <div class="loading-bar-track"><div id="loading-bar-fill" class="loading-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Progress bar — fixed, directly below nav -->
+  <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+
+  <!-- Timer pill — fixed, top-right -->
+  <div id="timer-pill" class="timer-pill"><span id="timer-text">00:00</span></div>
+
+  <!-- ============================================================
+       STEP 3 — QUIZ CONTENT — app.js renders each question here
+       ============================================================ -->
+  <main id="quiz-main" class="quiz-main hidden">
+    <div id="quiz-question" class="quiz-question">
+      <p id="question-counter" class="question-counter"></p>
+      <h2 id="question-text" class="question-text"></h2>
+      <p id="question-context" class="question-context"></p>
+
+      <div id="question-body" class="question-body"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button id="backBtn" type="button" class="btn-outline" data-i18n="btnBack">Back</button>
+      <button id="nextBtn" type="button" class="btn-solid-nav" disabled data-i18n="btnNext">Next</button>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

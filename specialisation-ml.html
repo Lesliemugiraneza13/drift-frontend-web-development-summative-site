@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Machine Learning</title>
+  <meta name="description" content="Teach systems to learn from data: statistics, models, and evaluation.">
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SPEC PAGE HEADER — 240px, same fade technique as results.html
+       ============================================================ -->
+  <header class="spec-page-header">
+    <img class="spec-page-header-bg" src="assets/images/spec-ml.jpg" alt="" aria-hidden="true">
+    <div class="spec-page-header-pattern" style="background-image: var(--pattern-ml);" aria-hidden="true"></div>
+    <div class="spec-page-header-content fade-in">
+      <span class="spec-page-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="currentColor">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="30" y1="8" x2="18" y2="18"/>
+            <line x1="18" y1="18" x2="8" y2="30"/>
+            <line x1="18" y1="18" x2="28" y2="28"/>
+            <line x1="8" y1="30" x2="28" y2="28"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="6" cy="6" r="2"/>
+            <circle cx="30" cy="8" r="2"/>
+            <circle cx="18" cy="18" r="2.2"/>
+            <circle cx="8" cy="30" r="2"/>
+            <circle cx="28" cy="28" r="2"/>
+          </g>
+        </svg>
+      </span>
+      <h1 data-i18n="specMlEyebrow">Machine Learning</h1>
+      <p class="spec-page-tagline" data-i18n="mlTagline">Teach systems to learn from data</p>
+    </div>
+  </header>
+
+  <main class="spec-page-content" style="--dot-color: var(--color-ml);">
+
+    <section class="spec-page-section spec-page-overview">
+      <h2 data-i18n="specOverview">What this path is about</h2>
+      <p data-i18n="mlP1">Machine learning is about building systems that improve with experience. Instead of writing rules for every situation, you feed data to a model and let it discover patterns on its own.</p>
+      <p data-i18n="mlP2">This path is heavy on mathematics and programming. You will learn statistics, linear algebra, probability, and how to translate those concepts into code that trains models, evaluates their performance, and deploys them for real use.</p>
+      <p data-i18n="mlP3">If you are drawn to data, patterns, and building things that get better the more examples they see, this is where you belong.</p>
+    </section>
+
+    <img class="spec-section-image" src="assets/images/ml-projects.jpg" alt="">
+
+    <div class="drift-elements" aria-hidden="true">
+      <span class="drift-el drift-el--node" style="top: 15px; left: 12%; transform: rotate(10deg);"></span>
+      <span class="drift-el drift-el--graph" style="top: 25px; right: 10%; transform: rotate(-6deg) scale(0.9);"></span>
+      <span class="drift-el drift-el--binary" style="top: 8px; left: 55%; transform: rotate(5deg);"></span>
+    </div>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specTools">Languages and tools you will use</h2>
+      <div class="spec-tools-grid">
+        <div class="spec-tool-item"><div class="spec-tool-name">Python</div><div class="spec-tool-category">Core language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">pandas</div><div class="spec-tool-category">Data manipulation</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">NumPy</div><div class="spec-tool-category">Numerical computing</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">scikit-learn</div><div class="spec-tool-category">ML library</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">TensorFlow or PyTorch</div><div class="spec-tool-category">Deep learning</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">matplotlib/seaborn</div><div class="spec-tool-category">Visualisation</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">SQL</div><div class="spec-tool-category">Data querying</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Jupyter Notebooks</div><div class="spec-tool-category">Development environment</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Git</div><div class="spec-tool-category">Version control</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Kaggle</div><div class="spec-tool-category">Datasets and competitions</div></div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specBuild">What you will build</h2>
+      <div class="spec-projects-list">
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="mlProj1Name">Prediction model</div>
+          <p class="spec-project-desc" data-i18n="mlProj1Desc">Train a model on a real dataset to predict an outcome: house prices, student grades, or sports results. Evaluate accuracy and iterate.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="mlProj2Name">Classification system</div>
+          <p class="spec-project-desc" data-i18n="mlProj2Desc">Build an image or text classifier that sorts inputs into categories using supervised learning techniques.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="mlProj3Name">Data pipeline</div>
+          <p class="spec-project-desc" data-i18n="mlProj3Desc">Create an end-to-end pipeline that collects raw data, cleans it, trains a model, evaluates performance, and outputs predictions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specCareers">Where this leads</h2>
+      <div class="chip-row">
+        <span class="career-chip" data-i18n="mlCareer1">Data Scientist</span>
+        <span class="career-chip" data-i18n="mlCareer2">ML Engineer</span>
+        <span class="career-chip" data-i18n="mlCareer3">Data Analyst</span>
+        <span class="career-chip" data-i18n="mlCareer4">AI Researcher</span>
+        <span class="career-chip" data-i18n="mlCareer5">Business Intelligence Analyst</span>
+        <span class="career-chip" data-i18n="mlCareer6">NLP Engineer</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CTA — back to the evaluation
+       ============================================================ -->
+  <section class="cta-band">
+    <span class="drift-el drift-el--gutter drift-el--node" aria-hidden="true" style="top: 30%; left: 5%; transform: rotate(-8deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--binary" aria-hidden="true" style="bottom: 20%; right: 6%; transform: rotate(6deg);"></span>
+    <div class="container fade-in">
+      <h2 data-i18n="specCtaHeading">Think this is your path?</h2>
+      <p data-i18n="specCtaCopy">Take the evaluation and find out.</p>
+      <a href="quiz.html" class="btn-solid" data-i18n="specCtaButton">Start the evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

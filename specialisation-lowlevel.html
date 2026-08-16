@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Low-Level Programming</title>
+  <meta name="description" content="Understand the machine from the ground up: memory, registers, operating systems, and compilers.">
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SPEC PAGE HEADER — 240px, same fade technique as results.html
+       ============================================================ -->
+  <header class="spec-page-header">
+    <img class="spec-page-header-bg" src="assets/images/spec-lowlevel.jpg" alt="" aria-hidden="true">
+    <div class="spec-page-header-pattern" style="background-image: var(--pattern-lowlevel);" aria-hidden="true"></div>
+    <div class="spec-page-header-content fade-in">
+      <span class="spec-page-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="47" height="31" rx="3" stroke="currentColor"/>
+          <line x1="0.5" y1="7" x2="47.5" y2="7" stroke="currentColor"/>
+          <circle cx="4" cy="3.5" r="1" fill="currentColor"/>
+          <circle cx="8" cy="3.5" r="1" fill="currentColor"/>
+          <circle cx="12" cy="3.5" r="1" fill="currentColor"/>
+          <line x1="5" y1="13" x2="34" y2="13" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="5" y1="19" x2="24" y2="19" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="5" y1="25" x2="29" y2="25" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <h1 data-i18n="specLowlevelEyebrow">Low-Level Programming</h1>
+      <p class="spec-page-tagline" data-i18n="lowlevelTagline">Understand the machine from the ground up</p>
+    </div>
+  </header>
+
+  <main class="spec-page-content" style="--dot-color: var(--color-lowlevel);">
+
+    <section class="spec-page-section spec-page-overview">
+      <h2 data-i18n="specOverview">What this path is about</h2>
+      <p data-i18n="lowlevelP1">Low-level programming is about getting as close to the hardware as possible. You work with memory directly, manage how data moves between registers, and understand what happens between the code you write and the electricity running through the chip.</p>
+      <p data-i18n="lowlevelP2">This is not about building apps. This is about understanding what makes apps possible. You will learn how operating systems manage processes, how compilers turn human-readable code into machine instructions, and how embedded systems run with limited resources and no room for error.</p>
+      <p data-i18n="lowlevelP3">If you are the kind of person who wants to know why something works, not just that it works, this is your path.</p>
+    </section>
+
+    <img class="spec-section-image" src="assets/images/lowlevel-projects.jpg" alt="">
+
+    <div class="drift-elements" aria-hidden="true">
+      <span class="drift-el drift-el--terminal" style="top: 15px; left: 10%; transform: rotate(6deg);"></span>
+      <span class="drift-el drift-el--chip" style="top: 25px; right: 12%; transform: rotate(-8deg) scale(0.9);"></span>
+      <span class="drift-el drift-el--binary" style="top: 10px; left: 55%; transform: rotate(4deg);"></span>
+    </div>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specTools">Languages and tools you will use</h2>
+      <div class="spec-tools-grid">
+        <div class="spec-tool-item"><div class="spec-tool-name">C</div><div class="spec-tool-category">Core language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Assembly (x86/ARM)</div><div class="spec-tool-category">Low-level language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Rust</div><div class="spec-tool-category">Systems language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">GDB</div><div class="spec-tool-category">Debugger</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Make/CMake</div><div class="spec-tool-category">Build tools</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Linux terminal</div><div class="spec-tool-category">Environment</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Verilog (intro)</div><div class="spec-tool-category">Hardware description</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Git</div><div class="spec-tool-category">Version control</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Valgrind</div><div class="spec-tool-category">Memory analysis</div></div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specBuild">What you will build</h2>
+      <div class="spec-projects-list">
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="lowlevelProj1Name">Memory allocator</div>
+          <p class="spec-project-desc" data-i18n="lowlevelProj1Desc">Build a custom malloc() implementation that manages heap memory, handles fragmentation, and frees blocks efficiently.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="lowlevelProj2Name">Shell interpreter</div>
+          <p class="spec-project-desc" data-i18n="lowlevelProj2Desc">Create a basic Unix shell that parses commands, manages processes with fork/exec, and handles pipes and redirects.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="lowlevelProj3Name">Embedded sensor system</div>
+          <p class="spec-project-desc" data-i18n="lowlevelProj3Desc">Program a microcontroller to read sensor data, process it in real time, and communicate over serial protocol.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specCareers">Where this leads</h2>
+      <div class="chip-row">
+        <span class="career-chip" data-i18n="lowlevelCareer1">Systems Programmer</span>
+        <span class="career-chip" data-i18n="lowlevelCareer2">Embedded Engineer</span>
+        <span class="career-chip" data-i18n="lowlevelCareer3">OS Developer</span>
+        <span class="career-chip" data-i18n="lowlevelCareer4">Firmware Engineer</span>
+        <span class="career-chip" data-i18n="lowlevelCareer5">Compiler Engineer</span>
+        <span class="career-chip" data-i18n="lowlevelCareer6">Security Researcher</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CTA — back to the evaluation
+       ============================================================ -->
+  <section class="cta-band">
+    <span class="drift-el drift-el--gutter drift-el--chain" aria-hidden="true" style="top: 30%; left: 5%; transform: rotate(9deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--node" aria-hidden="true" style="bottom: 20%; right: 6%; transform: rotate(-11deg) scale(0.95);"></span>
+    <div class="container fade-in">
+      <h2 data-i18n="specCtaHeading">Think this is your path?</h2>
+      <p data-i18n="specCtaCopy">Take the evaluation and find out.</p>
+      <a href="quiz.html" class="btn-solid" data-i18n="specCtaButton">Start the evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

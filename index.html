@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | BSE Specialisation Advisor</title>
+  <meta name="description" content="Discover which BSE specialisation suits you: Low-Level Programming, AR/VR, Full-Stack Web Dev, or Machine Learning.">
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <!-- Single Google Fonts request: DM Sans, DM Serif Display, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV — sticky, identical on every page
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link is-active" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO — 65vh, dimmed background photo, fades into the page
+       ============================================================ -->
+  <header class="hero">
+    <img class="hero-bg" src="assets/images/hero-landing.jpg" alt="" aria-hidden="true">
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-in">
+      <h1 class="hero-title">Drift</h1>
+      <p class="hero-line-1" data-i18n-html="heroLine1">You are not behind. You are <em>early enough</em> to choose well.</p>
+      <p class="hero-line-2" data-i18n-html="heroLine2">Figure out what you want to build <em>before someone else decides for you.</em></p>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </header>
+
+  <div class="drift-elements drift-elements--hero" aria-hidden="true">
+    <span class="drift-el drift-el--terminal" style="top: 20px; left: 8%; transform: rotate(6deg) scale(1.1);"></span>
+    <span class="drift-el drift-el--bracket" style="top: 35px; right: 12%; transform: rotate(-8deg) scale(0.9);"></span>
+    <span class="drift-el drift-el--node" style="top: 10px; left: 45%; transform: rotate(12deg);"></span>
+    <span class="drift-el drift-el--binary" style="top: 30px; left: 28%; transform: rotate(-4deg);"></span>
+    <span class="drift-el drift-el--chip" style="top: 15px; right: 32%; transform: rotate(10deg) scale(0.85);"></span>
+  </div>
+
+  <!-- ============================================================
+       EMPATHY — emotional hook before the spec cards. Reassurance,
+       not a pitch: no icon, no card, no button.
+       ============================================================ -->
+  <section class="empathy">
+    <span class="drift-el drift-el--gutter drift-el--bracket" aria-hidden="true" style="top: 60px; right: 4%; transform: rotate(-5deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--terminal" aria-hidden="true" style="top: 40%; left: 5%; transform: rotate(8deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--node" aria-hidden="true" style="top: 65%; right: 6%; transform: rotate(-12deg) scale(1.1);"></span>
+    <div class="empathy-layout">
+      <div class="empathy-img empathy-img--left">
+        <img src="assets/images/empathy-left.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="empathy-inner">
+        <span class="empathy-eyebrow" data-i18n="empathyEyebrow">Feeling unsure?</span>
+        <h2 class="empathy-title" data-i18n="empathyTitle">You do not have to know yet</h2>
+        <p class="empathy-lead" data-i18n="empathyLead">Most students walk in unsure which direction to take. Software engineering is broad, and the specialisations sound technical before you have any context for what they actually mean.</p>
+        <p class="empathy-sub" data-i18n="empathySub">That is normal. There are dozens of paths out there, and you will discover some as you go. But your degree is built around four core specialisations. Start there.</p>
+        <div class="empathy-paths" aria-hidden="true">
+          <span style="--angle: -24deg; --color: #475569;"></span>
+          <span style="--angle: -8deg; --color: #7c3aed;"></span>
+          <span style="--angle: 8deg; --color: #c2410c;"></span>
+          <span style="--angle: 24deg; --color: #0f766e;"></span>
+        </div>
+      </div>
+      <div class="empathy-img empathy-img--right">
+        <img src="assets/images/empathy-right.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <div class="drift-elements drift-elements--empathy" aria-hidden="true">
+    <span class="drift-el drift-el--chain" style="top: 15px; left: 15%; transform: rotate(9deg) scale(1.05);"></span>
+    <span class="drift-el drift-el--graph" style="top: 25px; right: 8%; transform: rotate(-6deg);"></span>
+    <span class="drift-el drift-el--cursor" style="top: 5px; left: 70%; transform: rotate(-22deg) scale(1.15);"></span>
+    <span class="drift-el drift-el--terminal" style="top: 18px; left: 38%; transform: rotate(5deg) scale(0.8);"></span>
+    <span class="drift-el drift-el--eye" style="top: 8px; right: 30%; transform: rotate(-9deg);"></span>
+  </div>
+
+  <!-- ============================================================
+       SPECIALISATION CARDS
+       ============================================================ -->
+  <section class="specs-section">
+    <span class="drift-el drift-el--gutter drift-el--bracket" aria-hidden="true" style="top: 30%; right: 4%; transform: rotate(6deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--layers" aria-hidden="true" style="bottom: 25%; left: 5%; transform: rotate(-5deg) scale(0.9);"></span>
+    <div class="specs-header fade-in">
+      <p class="section-eyebrow">Paths</p>
+      <h2 data-i18n="pathsHeading">Where you could end up</h2>
+      <p data-i18n="pathsIntro">Each path leads somewhere different. Here is what they look like.</p>
+    </div>
+
+    <div class="specs-grid">
+      <a href="specialisation-lowlevel.html" class="spec-card low-level fade-in fade-in-delay-1">
+        <div class="spec-card-content">
+          <div class="spec-card-top">
+            <span class="spec-dot"></span>
+            <span class="spec-eyebrow" data-i18n="specLowlevelEyebrow">Low-Level Programming</span>
+          </div>
+          <h3 data-i18n="specLowlevelTitle">Close to the hardware</h3>
+          <p data-i18n="specLowlevelDesc">Memory, registers, operating systems, and compilers. Understanding exactly what the machine is doing underneath everything else.</p>
+          <div class="spec-link-hint">
+            <span data-i18n="specExploreLink">Explore this path</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+        <span class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.5" y="0.5" width="47" height="31" rx="3" stroke="currentColor"/>
+            <line x1="0.5" y1="7" x2="47.5" y2="7" stroke="currentColor"/>
+            <circle cx="4" cy="3.5" r="1" fill="currentColor"/>
+            <circle cx="8" cy="3.5" r="1" fill="currentColor"/>
+            <circle cx="12" cy="3.5" r="1" fill="currentColor"/>
+            <line x1="5" y1="13" x2="34" y2="13" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="5" y1="19" x2="24" y2="19" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="5" y1="25" x2="29" y2="25" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="spec-pattern" aria-hidden="true"></span>
+      </a>
+
+      <a href="specialisation-arvr.html" class="spec-card ar-vr fade-in fade-in-delay-2">
+        <div class="spec-card-content">
+          <div class="spec-card-top">
+            <span class="spec-dot"></span>
+            <span class="spec-eyebrow" data-i18n="specArvrEyebrow">AR/VR</span>
+          </div>
+          <h3 data-i18n="specArvrTitle">Building immersive worlds</h3>
+          <p data-i18n="specArvrDesc">3D environments, interaction models, and presence. Where the interface disappears and the experience takes over.</p>
+          <div class="spec-link-hint">
+            <span data-i18n="specExploreLink">Explore this path</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+        <span class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2 L32 10 L18 18 L4 10 Z" stroke="currentColor"/>
+            <path d="M4 10 L18 18 L18 34 L4 26 Z" stroke="currentColor"/>
+            <path d="M32 10 L18 18 L18 34 L32 26 Z" stroke="currentColor"/>
+          </svg>
+        </span>
+        <span class="spec-pattern" aria-hidden="true"></span>
+      </a>
+
+      <a href="specialisation-fullstack.html" class="spec-card full-stack fade-in fade-in-delay-3">
+        <div class="spec-card-content">
+          <div class="spec-card-top">
+            <span class="spec-dot"></span>
+            <span class="spec-eyebrow" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</span>
+          </div>
+          <h3 data-i18n="specFullstackTitle">The whole picture</h3>
+          <p data-i18n="specFullstackDesc">Interfaces, APIs, databases, and deployment. Fast iteration, broad tooling, and a live URL to show for it.</p>
+          <div class="spec-link-hint">
+            <span data-i18n="specExploreLink">Explore this path</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+        <span class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="40" height="4" rx="2" fill="currentColor" opacity="0.9"/>
+            <rect x="10" y="10" width="32" height="4" rx="2" fill="currentColor" opacity="0.6"/>
+            <rect x="18" y="18" width="24" height="4" rx="2" fill="currentColor" opacity="0.35"/>
+          </svg>
+        </span>
+        <span class="spec-pattern" aria-hidden="true"></span>
+      </a>
+
+      <a href="specialisation-ml.html" class="spec-card ml fade-in fade-in-delay-4">
+        <div class="spec-card-content">
+          <div class="spec-card-top">
+            <span class="spec-dot"></span>
+            <span class="spec-eyebrow" data-i18n="specMlEyebrow">Machine Learning</span>
+          </div>
+          <h3 data-i18n="specMlTitle">Teaching machines to learn</h3>
+          <p data-i18n="specMlDesc">Data, models, and evaluation. Building things that improve as they see more examples.</p>
+          <div class="spec-link-hint">
+            <span data-i18n="specExploreLink">Explore this path</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+        </div>
+        <span class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="currentColor">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="30" y1="8" x2="18" y2="18"/>
+              <line x1="18" y1="18" x2="8" y2="30"/>
+              <line x1="18" y1="18" x2="28" y2="28"/>
+              <line x1="8" y1="30" x2="28" y2="28"/>
+            </g>
+            <g fill="currentColor">
+              <circle cx="6" cy="6" r="2"/>
+              <circle cx="30" cy="8" r="2"/>
+              <circle cx="18" cy="18" r="2.2"/>
+              <circle cx="8" cy="30" r="2"/>
+              <circle cx="28" cy="28" r="2"/>
+            </g>
+          </svg>
+        </span>
+        <span class="spec-pattern" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="drift-elements drift-elements--cards" aria-hidden="true">
+    <span class="drift-el drift-el--chip" style="top: 10px; right: 18%; transform: rotate(7deg);"></span>
+    <span class="drift-el drift-el--layers" style="top: 30px; left: 10%; transform: rotate(-10deg) scale(0.95);"></span>
+    <span class="drift-el drift-el--binary" style="top: 20px; left: 55%; transform: rotate(4deg);"></span>
+    <span class="drift-el drift-el--node" style="top: 12px; left: 78%; transform: rotate(-14deg) scale(0.9);"></span>
+    <span class="drift-el drift-el--cursor" style="top: 28px; right: 42%; transform: rotate(16deg);"></span>
+  </div>
+
+  <!-- ============================================================
+       HOW THIS WORKS — text left, connected steps right
+       ============================================================ -->
+  <section class="how-section content">
+    <span class="drift-el drift-el--gutter drift-el--node" aria-hidden="true" style="top: 50%; left: 3%; transform: rotate(10deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--binary" aria-hidden="true" style="top: 20%; left: 4%; transform: rotate(3deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--eye" aria-hidden="true" style="bottom: 30%; right: 5%; transform: rotate(-7deg);"></span>
+    <div class="how-layout">
+      <div class="how-img">
+        <img src="assets/images/how-it-works.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+
+      <div class="how-text fade-in">
+        <h2 data-i18n="howHeading">How this works</h2>
+        <p data-i18n="howIntro">Ten questions, a few of them interactive. Choose your pace, answer honestly, and Drift matches you to the specialisation your instincts already point toward.</p>
+        <div class="how-path-dots" aria-hidden="true">
+          <span class="how-path-dot dot-lowlevel"></span>
+          <span class="how-path-dot dot-arvr"></span>
+          <span class="how-path-dot dot-fullstack"></span>
+          <span class="how-path-dot dot-ml"></span>
+        </div>
+      </div>
+
+      <div class="how-steps fade-in fade-in-delay-1">
+        <div class="how-step">
+          <span class="how-step-num">1</span>
+          <div class="how-step-body">
+            <h3 data-i18n="howStep1Title">Tell us about you</h3>
+            <p data-i18n="howStep1Desc">Name, student ID, email</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <span class="how-step-num">2</span>
+          <div class="how-step-body">
+            <h3 data-i18n="howStep2Title">Take the evaluation</h3>
+            <p data-i18n="howStep2Desc">Ten questions with a timer you control</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <span class="how-step-num">3</span>
+          <div class="how-step-body">
+            <h3 data-i18n="howStep3Title">Get matched</h3>
+            <p data-i18n="howStep3Desc">See your profile and what to explore next</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="drift-elements drift-elements--how" aria-hidden="true">
+    <span class="drift-el drift-el--path" style="top: 12px; left: 20%; transform: rotate(5deg);"></span>
+    <span class="drift-el drift-el--eye" style="top: 28px; right: 15%; transform: rotate(-7deg) scale(1.1);"></span>
+    <span class="drift-el drift-el--bracket" style="top: 10px; left: 48%; transform: rotate(-6deg) scale(0.85);"></span>
+    <span class="drift-el drift-el--chain" style="top: 22px; right: 38%; transform: rotate(11deg) scale(0.9);"></span>
+  </div>
+
+  <!-- ============================================================
+       CTA — warm band, points to the Evaluation page
+       ============================================================ -->
+  <section class="cta-band">
+    <span class="drift-el drift-el--gutter drift-el--path" aria-hidden="true" style="top: 35%; left: 6%; transform: rotate(10deg) scale(1.2);"></span>
+    <span class="drift-el drift-el--gutter drift-el--chip" aria-hidden="true" style="bottom: 20%; right: 7%; transform: rotate(-4deg);"></span>
+    <div class="container fade-in">
+      <h2 data-i18n="ctaHeading">Ready to find out?</h2>
+      <p data-i18n="ctaCopy">Answer honestly and get matched in about seven minutes.</p>
+      <a href="quiz.html" class="btn-solid" data-i18n="ctaButton">Take the Evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

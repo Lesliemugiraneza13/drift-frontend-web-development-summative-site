@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | AR/VR</title>
+  <meta name="description" content="Build spaces people can step into: 3D environments, interaction design, and immersive experiences.">
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SPEC PAGE HEADER — 240px, same fade technique as results.html
+       ============================================================ -->
+  <header class="spec-page-header">
+    <img class="spec-page-header-bg" src="assets/images/spec-arvr.jpg" alt="" aria-hidden="true">
+    <div class="spec-page-header-pattern" style="background-image: var(--pattern-arvr);" aria-hidden="true"></div>
+    <div class="spec-page-header-content fade-in">
+      <span class="spec-page-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2 L32 10 L18 18 L4 10 Z" stroke="currentColor"/>
+          <path d="M4 10 L18 18 L18 34 L4 26 Z" stroke="currentColor"/>
+          <path d="M32 10 L18 18 L18 34 L32 26 Z" stroke="currentColor"/>
+        </svg>
+      </span>
+      <h1 data-i18n="specArvrEyebrow">AR/VR</h1>
+      <p class="spec-page-tagline" data-i18n="arvrTagline">Build spaces people can step into</p>
+    </div>
+  </header>
+
+  <main class="spec-page-content" style="--dot-color: var(--color-arvr);">
+
+    <section class="spec-page-section spec-page-overview">
+      <h2 data-i18n="specOverview">What this path is about</h2>
+      <p data-i18n="arvrP1">AR/VR is about creating experiences that go beyond the screen. You build environments people can walk through, objects they can reach out and grab, and interactions that feel natural even though nothing is physically there.</p>
+      <p data-i18n="arvrP2">This path combines programming with spatial thinking. You will learn 3D mathematics, physics simulation, interaction design for three-dimensional space, and how to optimise performance so your world runs smoothly at 90 frames per second, because in VR, lag does not just look bad, it makes people sick.</p>
+      <p data-i18n="arvrP3">If you think in spaces rather than pages, and you want to build things people experience rather than just look at, this is your direction.</p>
+    </section>
+
+    <img class="spec-section-image" src="assets/images/arvr-projects.jpg" alt="">
+
+    <div class="drift-elements" aria-hidden="true">
+      <span class="drift-el drift-el--eye" style="top: 18px; left: 12%; transform: rotate(-7deg);"></span>
+      <span class="drift-el drift-el--cursor" style="top: 28px; right: 10%; transform: rotate(20deg) scale(1.1);"></span>
+      <span class="drift-el drift-el--node" style="top: 8px; left: 55%; transform: rotate(9deg);"></span>
+    </div>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specTools">Languages and tools you will use</h2>
+      <div class="spec-tools-grid">
+        <div class="spec-tool-item"><div class="spec-tool-name">C#</div><div class="spec-tool-category">Core language</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Unity</div><div class="spec-tool-category">Game engine</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">HLSL/GLSL</div><div class="spec-tool-category">Shader languages</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Blender</div><div class="spec-tool-category">3D modelling</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">OpenXR</div><div class="spec-tool-category">VR/AR framework</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">JavaScript (WebXR)</div><div class="spec-tool-category">Web-based XR</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Git</div><div class="spec-tool-category">Version control</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Figma (3D layouts)</div><div class="spec-tool-category">Spatial design</div></div>
+        <div class="spec-tool-item"><div class="spec-tool-name">Unreal Engine (intro)</div><div class="spec-tool-category">Game engine</div></div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specBuild">What you will build</h2>
+      <div class="spec-projects-list">
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="arvrProj1Name">Walkable environment</div>
+          <p class="spec-project-desc" data-i18n="arvrProj1Desc">Build a VR room or outdoor space the user can move through, with lighting, textures, and at least one interactive object.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="arvrProj2Name">AR overlay app</div>
+          <p class="spec-project-desc" data-i18n="arvrProj2Desc">Create a mobile AR application that places digital objects on real surfaces using camera and gyroscope data.</p>
+        </div>
+        <div class="spec-project-card">
+          <div class="spec-project-name" data-i18n="arvrProj3Name">Interaction prototype</div>
+          <p class="spec-project-desc" data-i18n="arvrProj3Desc">Design and build a VR interface where users grab, move, and manipulate 3D objects using hand tracking or controllers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-page-section">
+      <h2 data-i18n="specCareers">Where this leads</h2>
+      <div class="chip-row">
+        <span class="career-chip" data-i18n="arvrCareer1">XR Developer</span>
+        <span class="career-chip" data-i18n="arvrCareer2">3D Interaction Designer</span>
+        <span class="career-chip" data-i18n="arvrCareer3">Spatial Computing Engineer</span>
+        <span class="career-chip" data-i18n="arvrCareer4">Game Developer</span>
+        <span class="career-chip" data-i18n="arvrCareer5">Simulation Engineer</span>
+        <span class="career-chip" data-i18n="arvrCareer6">UX Engineer (Spatial)</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CTA — back to the evaluation
+       ============================================================ -->
+  <section class="cta-band">
+    <span class="drift-el drift-el--gutter drift-el--eye" aria-hidden="true" style="top: 30%; left: 5%; transform: rotate(6deg);"></span>
+    <span class="drift-el drift-el--gutter drift-el--path" aria-hidden="true" style="bottom: 20%; right: 6%; transform: rotate(-9deg) scale(1.05);"></span>
+    <div class="container fade-in">
+      <h2 data-i18n="specCtaHeading">Think this is your path?</h2>
+      <p data-i18n="specCtaCopy">Take the evaluation and find out.</p>
+      <a href="quiz.html" class="btn-solid" data-i18n="specCtaButton">Start the evaluation</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/images/logo-mark.png" class="footer-logo-mark" alt="">
+          <span class="footer-brand-name">Drift</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">A BSE specialisation advisor that points you toward the path your instincts already favour.</p>
+        <p class="footer-credit">Built by Leslie Mugiraneza &middot; 2026</p>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerNavigate">Navigate</p>
+        <nav class="footer-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="quiz.html" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerSpecialisations">Specialisations</p>
+        <nav class="footer-links">
+          <a href="specialisation-lowlevel.html" data-i18n="specLowlevelEyebrow">Low-Level Programming</a>
+          <a href="specialisation-arvr.html" data-i18n="specArvrEyebrow">AR/VR</a>
+          <a href="specialisation-fullstack.html" data-i18n="specFullstackEyebrow">Full-Stack Web Dev</a>
+          <a href="specialisation-ml.html" data-i18n="specMlEyebrow">Machine Learning</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-nav-label" data-i18n="footerConnect">Connect</p>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener" data-i18n="footerGithub">GitHub</a>
+          <a href="contact.html" data-i18n="footerSendFeedback">Send feedback</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-divider"><hr></div>
+    <p class="footer-bottom">Frontend Web Development — African Leadership College of Higher Education</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

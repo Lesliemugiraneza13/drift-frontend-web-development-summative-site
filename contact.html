@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem('drift-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift | Contact</title>
+
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/images/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE NAV
+       ============================================================ -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-nav-logo"><img src="assets/images/logo-mark.png" class="site-nav-logo-mark" alt=""><span class="site-nav-logo-text">Drift</span></a>
+        <div class="site-nav-links">
+          <a href="index.html" class="site-nav-link" data-i18n="navHome">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" class="site-nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span data-i18n="navSpecialisations">Specialisations</span> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="nav-dropdown-menu">
+              <a href="specialisation-lowlevel.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Low-Level Programming</span>
+                <span class="nav-dropdown-item-desc">Close to the hardware</span>
+              </a>
+              <a href="specialisation-arvr.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">AR/VR</span>
+                <span class="nav-dropdown-item-desc">Building immersive worlds</span>
+              </a>
+              <a href="specialisation-fullstack.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Full-Stack Web Dev</span>
+                <span class="nav-dropdown-item-desc">The whole picture</span>
+              </a>
+              <a href="specialisation-ml.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-item-title">Machine Learning</span>
+                <span class="nav-dropdown-item-desc">Teaching machines to learn</span>
+              </a>
+            </div>
+          </div>
+          <a href="quiz.html" class="site-nav-link" data-i18n="navEvaluation">Evaluation</a>
+          <a href="contact.html" class="site-nav-link is-active" data-i18n="navContact">Contact</a>
+        </div>
+        <div class="site-nav-controls">
+          <span class="site-nav-divider" aria-hidden="true"></span>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button type="button" class="login-btn" data-login-trigger><span data-i18n="loginBtn">Log in</span></button>
+          <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-icon sun" aria-hidden="true">&#9728;</span>
+              <span class="theme-toggle-icon moon" aria-hidden="true">&#9789;</span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+    </div>
+  </nav>
+
+  <!-- Fixed, heavily dimmed background photo behind the whole page —
+       the card itself is the page content, no footer needed here -->
+  <img class="contact-bg" src="assets/images/contact-bg.jpg" alt="" aria-hidden="true">
+
+  <main class="contact-page">
+    <div class="contact-card fade-in">
+
+      <!-- ============================================================
+           AUTHOR SECTION
+           ============================================================ -->
+      <section class="author-section">
+        <p class="author-name">Leslie Mugiraneza</p>
+        <p class="author-programme">BSc Software Engineering — ALCHE</p>
+        <div class="author-links">
+          <a href="#" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.7 5.6.7 12c0 5.1 3.3 9.4 7.9 11 .6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.6 7.9-5.9 7.9-11C23.3 5.6 18.3.5 12 .5z"/></svg>
+            <span data-i18n="contactViewRepo">View repository</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            <span data-i18n="contactLiveSite">Live site</span>
+          </a>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <div class="contact-form-heading">
+        <h2 data-i18n="contactSendFeedback">Send feedback</h2>
+        <p data-i18n="contactIntro">Found a bug, have a suggestion, or just want to say something.</p>
+      </div>
+
+      <!-- ============================================================
+           FEEDBACK FORM
+           ============================================================ -->
+      <form id="contact-form" novalidate>
+
+        <div class="field">
+          <label for="contactName" data-i18n="fieldName">Name</label>
+          <input type="text" id="contactName" name="contactName" placeholder="Your name" autocomplete="name">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="contactEmail" data-i18n="fieldEmail">Email</label>
+          <input type="text" id="contactEmail" name="contactEmail" placeholder="you@example.com" autocomplete="email">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="contactSubject" data-i18n="fieldSubject">Subject</label>
+          <select id="contactSubject" name="contactSubject">
+            <option value="" disabled selected data-i18n="selectSubject">Select a subject</option>
+            <option value="bug" data-i18n="subjectBug">Bug report</option>
+            <option value="suggestion" data-i18n="subjectSuggestion">Suggestion</option>
+            <option value="general" data-i18n="subjectGeneral">General feedback</option>
+          </select>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="field field-textarea-wrap">
+          <label for="contactMessage" data-i18n="fieldMessage">Message</label>
+          <textarea id="contactMessage" name="contactMessage" placeholder="Tell us what's on your mind (10-500 characters)" maxlength="500"></textarea>
+          <span class="error-message"></span>
+          <span class="char-counter" id="charCounter">0 / 500</span>
+        </div>
+
+        <button type="submit" id="contactSubmitBtn" class="btn-primary" disabled data-i18n="btnSend">Send</button>
+
+      </form>
+
+      <p class="contact-note" data-i18n="contactNote">Response times may vary. This form is for feedback purposes.</p>
+    </div>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>
